@@ -1,0 +1,16 @@
+buffer_capacity = 1024
+
+[sources.syslog_tcp]
+type = "tcp"
+address = "0.0.0.0:9514"
+
+[[transforms]]
+name = "drop_debug"
+type = "filter"
+condition = "level != debug"
+
+[sinks.file_out]
+type = "file"
+path = "./output/events.log"
+max_bytes = 10485760
+max_backups = 5

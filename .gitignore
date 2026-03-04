@@ -1,0 +1,4 @@
+/target
+.logpipe_state/
+*.log
+*.checkpoint.json

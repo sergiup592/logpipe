@@ -1,0 +1,13 @@
+buffer_capacity = 256
+
+[sources.stdin_input]
+type = "stdin"
+
+[[transforms]]
+name = "enrich"
+type = "enricher"
+fields = { environment = "dev", service = "demo" }
+
+[sinks.console]
+type = "stdout"
+format = "json"

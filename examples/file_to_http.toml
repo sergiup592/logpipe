@@ -1,0 +1,24 @@
+buffer_capacity = 1024
+state_dir = ".logpipe_state"
+
+[sources.file_input]
+type = "file"
+path = "./application.log"
+poll_interval_ms = 500
+
+[[transforms]]
+name = "parse_json"
+type = "parser"
+format = "json"
+
+[[transforms]]
+name = "add_metadata"
+type = "enricher"
+fields = { environment = "production", team = "platform", service = "api" }
+
+[sinks.http_ingest]
+type = "http"
+endpoint = "http://localhost:8080/ingest"
+batch_size = 100
+batch_timeout_ms = 5000
+request_timeout_ms = 10000
